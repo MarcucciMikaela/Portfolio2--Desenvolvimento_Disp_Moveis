@@ -1,0 +1,102 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Cadastro de Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+  <!-- Formulário template-driven com ngModel -->
+  <form #chamadoForm="ngForm" (ngSubmit)="salvar()">
+
+    <!-- Solicitante -->
+    <ion-item>
+      <ion-label position="stacked">Solicitante *</ion-label>
+      <ion-input type="text" [(ngModel)]="chamado.solicitante" name="solicitante" placeholder="Nome do solicitante" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="chamadoForm.submitted && !chamado.solicitante?.trim()">
+      Campo obrigatório.
+    </ion-note>
+
+    <!-- Setor -->
+    <ion-item>
+      <ion-label position="stacked">Setor *</ion-label>
+      <ion-input type="text" [(ngModel)]="chamado.setor" name="setor" placeholder="Ex: Financeiro, RH, TI" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="chamadoForm.submitted && !chamado.setor?.trim()">
+      Campo obrigatório.
+    </ion-note>
+
+    <!-- Título -->
+    <ion-item>
+      <ion-label position="stacked">Título do Chamado *</ion-label>
+      <ion-input type="text" [(ngModel)]="chamado.titulo" name="titulo" placeholder="Título resumido do problema" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="chamadoForm.submitted && !chamado.titulo?.trim()">
+      Campo obrigatório.
+    </ion-note>
+
+    <!-- Descrição -->
+    <ion-item>
+      <ion-label position="stacked">Descrição do Problema *</ion-label>
+      <ion-textarea [(ngModel)]="chamado.descricao" name="descricao" placeholder="Descreva o problema com detalhes" rows="4" required></ion-textarea>
+    </ion-item>
+    <ion-note color="danger" *ngIf="chamadoForm.submitted && !chamado.descricao?.trim()">
+      Campo obrigatório.
+    </ion-note>
+
+    <!-- Prioridade -->
+    <ion-item>
+      <ion-label position="stacked">Prioridade *</ion-label>
+      <ion-select [(ngModel)]="chamado.prioridade" name="prioridade" interface="popover" placeholder="Selecione" required>
+        <ion-select-option *ngFor="let p of prioridades" [value]="p">{{ p }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Data de Abertura -->
+    <ion-item>
+      <ion-label position="stacked">Data de Abertura *</ion-label>
+      <ion-datetime-button datetime="dtAbertura"></ion-datetime-button>
+    </ion-item>
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="dtAbertura" [(ngModel)]="chamado.dataAbertura" name="dataAbertura" presentation="date"
+                      [preferWheel]="true" locale="pt-BR"></ion-datetime>
+      </ng-template>
+    </ion-modal>
+
+    <!-- Técnico Responsável -->
+    <ion-item>
+      <ion-label position="stacked">Técnico Responsável *</ion-label>
+      <ion-input type="text" [(ngModel)]="chamado.tecnicoResponsavel" name="tecnicoResponsavel" placeholder="Nome do técnico responsável" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="chamadoForm.submitted && !chamado.tecnicoResponsavel?.trim()">
+      Campo obrigatório.
+    </ion-note>
+
+    <!-- Status -->
+    <ion-item>
+      <ion-label position="stacked">Status *</ion-label>
+      <ion-select [(ngModel)]="chamado.status" name="status" interface="popover" placeholder="Selecione" required>
+        <ion-select-option *ngFor="let s of statusList" [value]="s">{{ s }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Observação -->
+    <ion-item>
+      <ion-label position="stacked">Observação</ion-label>
+      <ion-textarea [(ngModel)]="chamado.observacao" name="observacao" placeholder="Alguma observação adicional?" rows="3"></ion-textarea>
+    </ion-item>
+
+    <!-- Botão Salvar -->
+    <ion-button expand="block" type="submit" shape="round" class="ion-margin-top">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Salvar Chamado
+    </ion-button>
+
+  </form>
+</ion-content>

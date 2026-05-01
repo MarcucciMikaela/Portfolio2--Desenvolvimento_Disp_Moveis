@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Cadastro de Técnico</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+  <!-- Formulário template-driven com ngModel -->
+  <form #tecnicoForm="ngForm" (ngSubmit)="salvar()">
+
+    <!-- Nome -->
+    <ion-item>
+      <ion-label position="stacked">Nome do Técnico *</ion-label>
+      <ion-input type="text" [(ngModel)]="tecnico.nome" name="nome" placeholder="Nome completo do técnico" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="tecnicoForm.submitted && !tecnico.nome?.trim()">
+      Campo obrigatório.
+    </ion-note>
+
+    <!-- Especialidade -->
+    <ion-item>
+      <ion-label position="stacked">Especialidade *</ion-label>
+      <ion-select [(ngModel)]="tecnico.especialidade" name="especialidade" interface="popover" placeholder="Selecione" required>
+        <ion-select-option *ngFor="let e of especialidades" [value]="e">{{ e }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Telefone -->
+    <ion-item>
+      <ion-label position="stacked">Telefone *</ion-label>
+      <ion-input type="tel" [(ngModel)]="tecnico.telefone" name="telefone" placeholder="Ex: (11) 99999-0000" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="tecnicoForm.submitted && !tecnico.telefone?.trim()">
+      Campo obrigatório.
+    </ion-note>
+
+    <!-- E-mail -->
+    <ion-item>
+      <ion-label position="stacked">E-mail *</ion-label>
+      <ion-input type="email" [(ngModel)]="tecnico.email" name="email" placeholder="Ex: nome@empresa.com" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="tecnicoForm.submitted && (!tecnico.email?.trim() || !tecnicoForm.controls['email']?.valid)">
+      E-mail inválido ou obrigatório.
+    </ion-note>
+
+    <!-- Situação -->
+    <ion-item>
+      <ion-label position="stacked">Situação *</ion-label>
+      <ion-select [(ngModel)]="tecnico.situacao" name="situacao" interface="popover" placeholder="Selecione" required>
+        <ion-select-option *ngFor="let s of situacoes" [value]="s">{{ s }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <!-- Botão Salvar -->
+    <ion-button expand="block" type="submit" shape="round" class="ion-margin-top">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Salvar Técnico
+    </ion-button>
+
+  </form>
+</ion-content>

@@ -1,0 +1,90 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light" *ngIf="chamado">
+
+  <!-- Cabeçalho do chamado -->
+  <ion-card class="header-card">
+    <ion-card-header>
+      <ion-card-title>{{ chamado.titulo }}</ion-card-title>
+      <div class="badges">
+        <ion-badge [color]="corPrioridade(chamado.prioridade)">{{ chamado.prioridade }}</ion-badge>
+        <ion-badge [color]="corStatus(chamado.status)">{{ chamado.status }}</ion-badge>
+      </div>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Informações detalhadas -->
+  <ion-list inset="true" class="detail-list">
+    <ion-item>
+      <ion-label>
+        <p>Solicitante</p>
+        <h3>{{ chamado.solicitante }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <p>Setor</p>
+        <h3>{{ chamado.setor }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <p>Descrição do Problema</p>
+        <h3 class="wrap">{{ chamado.descricao }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <p>Prioridade</p>
+        <h3>{{ chamado.prioridade }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <p>Data de Abertura</p>
+        <h3>{{ chamado.dataAbertura | date:'dd/MM/yyyy' }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <p>Técnico Responsável</p>
+        <h3>{{ chamado.tecnicoResponsavel || 'Não atribuído' }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <p>Status</p>
+        <h3>{{ chamado.status }}</h3>
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngIf="chamado.observacao">
+      <ion-label>
+        <p>Observação</p>
+        <h3 class="wrap">{{ chamado.observacao }}</h3>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Botão de alterar status -->
+  <ion-button expand="block" shape="round" class="ion-margin-top" (click)="alterarStatus()">
+    <ion-icon name="create-outline" slot="start"></ion-icon>
+    Alterar Status
+  </ion-button>
+
+</ion-content>

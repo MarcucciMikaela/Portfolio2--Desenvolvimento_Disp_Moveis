@@ -1,0 +1,66 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4rem;
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    font-size: 16px;
+  }
+}
+
+.tecnico-card {
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  ion-card-header {
+    padding-bottom: 4px;
+
+    ion-card-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    ion-card-subtitle {
+      font-size: 13px;
+      margin-top: 2px;
+    }
+  }
+
+  ion-card-content {
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ion-color-medium);
+      margin-bottom: 4px;
+    }
+
+    .value {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ion-color-dark);
+    }
+
+    ion-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 8px 8px;
+  }
+}

@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light" *ngIf="chamado">
+
+  <!-- Resumo do chamado -->
+  <ion-card class="resumo-card">
+    <ion-card-header>
+      <ion-card-subtitle>Chamado</ion-card-subtitle>
+      <ion-card-title>{{ chamado.titulo }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Solicitante:</strong> {{ chamado.solicitante }}</p>
+      <p><strong>Status atual:</strong> {{ chamado.status }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Formulário de atualização template-driven com ngModel -->
+  <form #statusForm="ngForm" (ngSubmit)="salvar()">
+
+    <ion-list inset="true" class="form-list">
+      <ion-item>
+        <ion-label position="stacked">Novo Status *</ion-label>
+        <ion-select [(ngModel)]="novoStatus" name="status" interface="popover" placeholder="Selecione o novo status" required>
+          <ion-select-option *ngFor="let s of statusList" [value]="s">{{ s }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Observação do Atendimento</ion-label>
+        <ion-textarea [(ngModel)]="observacao" name="observacao" placeholder="Registre detalhes sobre o atendimento realizado..." rows="5"></ion-textarea>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" type="submit" shape="round" class="ion-margin-top">
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Salvar Atualização
+    </ion-button>
+
+  </form>
+</ion-content>

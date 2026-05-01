@@ -1,0 +1,56 @@
+.about-header {
+  text-align: center;
+  padding: 1.5rem 0 1rem;
+
+  ion-icon {
+    font-size: 72px;
+  }
+
+  h1 {
+    font-weight: 800;
+    color: var(--ion-color-dark);
+    margin: 0.5rem 0 0;
+  }
+
+  .version {
+    color: var(--ion-color-medium);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+}
+
+.info-list, .tech-list {
+  border-radius: 12px;
+
+  ion-item {
+    --padding-start: 16px;
+
+    ion-label {
+      p {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--ion-color-medium);
+        margin-bottom: 2px;
+      }
+
+      h3 {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ion-color-dark);
+      }
+    }
+
+    .wrap-label h3 {
+      white-space: normal;
+      line-height: 1.5;
+    }
+  }
+}
+
+.section-title {
+  font-weight: 700;
+  color: var(--ion-color-dark);
+  padding-left: 8px;
+  margin: 1.5rem 0 0.5rem;
+}

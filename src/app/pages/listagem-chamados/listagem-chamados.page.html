@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+
+  <!-- Mensagem caso não existam chamados -->
+  <div class="empty-state" *ngIf="chamados.length === 0">
+    <ion-icon name="document-text-outline" color="medium"></ion-icon>
+    <p>Nenhum chamado cadastrado.</p>
+  </div>
+
+  <!-- Lista de chamados -->
+  <ion-card *ngFor="let c of chamados" class="chamado-card" button (click)="verDetalhes(c.id)">
+    <ion-card-header>
+      <ion-card-title>{{ c.titulo }}</ion-card-title>
+      <ion-card-subtitle>{{ c.solicitante }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          <ion-col size="6">
+            <span class="label">Prioridade</span>
+            <ion-badge [color]="corPrioridade(c.prioridade)">{{ c.prioridade }}</ion-badge>
+          </ion-col>
+          <ion-col size="6">
+            <span class="label">Status</span>
+            <ion-badge [color]="corStatus(c.status)">{{ c.status }}</ion-badge>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-margin-top">
+          <ion-col size="12">
+            <span class="label">Técnico Responsável</span>
+            <p class="value">{{ c.tecnicoResponsavel || 'Não atribuído' }}</p>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

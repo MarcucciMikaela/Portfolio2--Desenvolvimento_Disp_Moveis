@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Técnicos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" color="light">
+
+  <!-- Estado vazio -->
+  <div class="empty-state" *ngIf="tecnicos.length === 0">
+    <ion-icon name="person-outline" color="medium"></ion-icon>
+    <p>Nenhum técnico cadastrado.</p>
+  </div>
+
+  <!-- Lista de técnicos -->
+  <ion-card *ngFor="let t of tecnicos" class="tecnico-card">
+    <ion-card-header>
+      <ion-card-title>{{ t.nome }}</ion-card-title>
+      <ion-card-subtitle>{{ t.especialidade }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          <ion-col size="6">
+            <span class="label">Telefone</span>
+            <p class="value">{{ t.telefone }}</p>
+          </ion-col>
+          <ion-col size="6">
+            <span class="label">E-mail</span>
+            <p class="value">{{ t.email }}</p>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-margin-top">
+          <ion-col size="12">
+            <span class="label">Situação</span>
+            <ion-badge [color]="corSituacao(t.situacao)">{{ t.situacao }}</ion-badge>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+
+    <div class="card-actions">
+      <ion-button fill="clear" color="danger" size="small" (click)="confirmarExclusao(t)">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        Excluir
+      </ion-button>
+    </div>
+  </ion-card>
+
+</ion-content>
