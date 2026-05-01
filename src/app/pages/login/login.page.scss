@@ -8,20 +8,24 @@
 
 .logo-section {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 
   ion-icon {
-    font-size: 80px;
+    font-size: 60px;
   }
 
   h1 {
     font-weight: bold;
     color: var(--ion-color-dark);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
   }
 
   p {
     color: var(--ion-color-medium);
+    margin-top: 0;
+    font-size: 0.9rem;
   }
 }
 
@@ -30,12 +34,13 @@
   max-width: 400px;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  margin-top: 0;
   
   .input-item {
     --background: transparent;
     --padding-start: 0;
     --inner-padding-end: 0;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     
     ion-label {
       font-weight: 500;
@@ -44,8 +49,9 @@
   }
 
   ion-button {
-    margin-top: 2rem;
+    margin-top: 1rem;
     font-weight: bold;
-    height: 48px;
+    height: 44px;
   }
 }
+
