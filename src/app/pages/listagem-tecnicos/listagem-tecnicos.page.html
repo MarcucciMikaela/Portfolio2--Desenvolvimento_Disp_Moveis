@@ -46,6 +46,10 @@
     </ion-card-content>
 
     <div class="card-actions">
+      <ion-button fill="clear" color="primary" size="small" (click)="alterarStatus(t)">
+        <ion-icon name="sync-outline" slot="start"></ion-icon>
+        Status
+      </ion-button>
       <ion-button fill="clear" color="danger" size="small" (click)="confirmarExclusao(t)">
         <ion-icon name="trash-outline" slot="start"></ion-icon>
         Excluir

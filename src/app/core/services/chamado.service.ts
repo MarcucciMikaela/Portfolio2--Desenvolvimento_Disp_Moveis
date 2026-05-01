@@ -15,29 +15,7 @@ export class ChamadoService {
 
   // Array privado que armazena todos os chamados em memória.
   // Dados iniciais mockados servem para demonstração e testes.
-  private chamados: Chamado[] = [
-    {
-      id: '1',
-      solicitante: 'João Silva',
-      setor: 'Financeiro',
-      titulo: 'Impressora sem toner',
-      descricao: 'A impressora principal do setor financeiro está sem toner e não imprime.',
-      prioridade: Prioridade.MEDIA,
-      dataAbertura: new Date().toISOString(),
-      status: Status.ABERTO
-    },
-    {
-      id: '2',
-      solicitante: 'Maria Souza',
-      setor: 'RH',
-      titulo: 'Sistema indisponível',
-      descricao: 'Não consigo acessar o sistema de folha de pagamento.',
-      prioridade: Prioridade.ALTA,
-      dataAbertura: new Date().toISOString(),
-      tecnicoResponsavel: 'Carlos Admin',
-      status: Status.EM_ATENDIMENTO
-    }
-  ];
+  private chamados: Chamado[] = [];
 
   constructor() { }
 

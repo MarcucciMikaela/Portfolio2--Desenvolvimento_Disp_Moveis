@@ -2,9 +2,9 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IonicModule, AlertController, NavController } from '@ionic/angular';
 import { TecnicoService } from '../../core/services/tecnico.service';
-import { Tecnico } from '../../core/models/tecnico.model';
+import { Tecnico, Situacao } from '../../core/models/tecnico.model';
 import { addIcons } from 'ionicons';
-import { arrowBackOutline, trashOutline } from 'ionicons/icons';
+import { arrowBackOutline, trashOutline, syncOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-listagem-tecnicos',
@@ -21,7 +21,7 @@ export class ListagemTecnicosPage {
     private alertCtrl: AlertController,
     private navCtrl: NavController
   ) {
-    addIcons({ arrowBackOutline, trashOutline });
+    addIcons({ arrowBackOutline, trashOutline, syncOutline });
   }
 
   ionViewWillEnter() {
@@ -47,6 +47,27 @@ export class ListagemTecnicosPage {
           cssClass: 'alert-button-danger',
           handler: () => {
             this.tecnicoService.deleteTecnico(tecnico.id);
+            this.carregar();
+          }
+        }
+      ]
+    });
+    await alert.present();
+  }
+
+  async alterarStatus(tecnico: Tecnico) {
+    const novoStatus = tecnico.situacao === Situacao.ATIVO ? Situacao.INATIVO : Situacao.ATIVO;
+    const acao = tecnico.situacao === Situacao.ATIVO ? 'inativar' : 'ativar';
+
+    const alert = await this.alertCtrl.create({
+      header: 'Alterar Status',
+      message: `Deseja ${acao} o técnico <strong>${tecnico.nome}</strong>?`,
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        {
+          text: 'Confirmar',
+          handler: () => {
+            this.tecnicoService.updateTecnico(tecnico.id, { situacao: novoStatus });
             this.carregar();
           }
         }

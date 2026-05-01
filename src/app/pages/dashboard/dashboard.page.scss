@@ -23,6 +23,7 @@
   margin: 0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   transition: transform 0.15s ease;
+  height: 130px;
 
   &:active {
     transform: scale(0.96);
@@ -35,6 +36,7 @@
     justify-content: center;
     padding: 1.2rem 0.5rem;
     gap: 10px;
+    height: 100%;
 
     ion-icon {
       font-size: 40px;

@@ -15,24 +15,7 @@ export class TecnicoService {
 
   // Array privado que armazena todos os técnicos em memória.
   // Dados iniciais mockados servem para demonstração e testes.
-  private tecnicos: Tecnico[] = [
-    {
-      id: '1',
-      nome: 'Carlos Admin',
-      especialidade: Especialidade.REDE,
-      telefone: '(11) 98888-1111',
-      email: 'carlos@empresa.com',
-      situacao: Situacao.ATIVO
-    },
-    {
-      id: '2',
-      nome: 'Ana Suporte',
-      especialidade: Especialidade.SOFTWARE,
-      telefone: '(11) 99999-0000',
-      email: 'ana@empresa.com',
-      situacao: Situacao.ATIVO
-    }
-  ];
+  private tecnicos: Tecnico[] = [];
 
   constructor() {}
 
